@@ -1,40 +1,60 @@
 # 한승윤 (@mmmphyun)
 
-컴퓨터공학을 전공하며 백엔드 및 클라우드 인프라 엔지니어를 준비하고 있습니다.  
-지연 시간과 보안 제약 속에서 시스템 병목을 계측하고, 자동화와 방어적 설계를 통해 운영 안정성을 확보합니다.
+장애와 병목을 직접 재현해 고치고 테스트로 검증합니다.
 
-- 웹 포트폴리오: https://mmmphyun.github.io/security-agent-toolkit/portfolio/
-- 기술 블로그: https://mmmphyun.github.io/security-agent-toolkit/blog/
-- 연락처: gksdmqdbs@gmail.com
+[![Portfolio](https://img.shields.io/badge/Portfolio-Web-1f6feb?style=flat-square&logo=google-chrome&logoColor=white)](https://mmmphyun.github.io/security-agent-toolkit/portfolio/)
+[![Tech Blog](https://img.shields.io/badge/Tech%20Blog-51%20Posts-2da44e?style=flat-square&logo=readthedocs&logoColor=white)](https://mmmphyun.github.io/security-agent-toolkit/blog/)
+[![Email](https://img.shields.io/badge/Email-gksdmqdbs%40gmail.com-d93025?style=flat-square&logo=gmail&logoColor=white)](mailto:gksdmqdbs@gmail.com)
 
 ---
 
-## 핵심 프로젝트 요약
+## 핵심 프로젝트
 
-| 프로젝트 | 역할 / 기여 | 핵심 제약 및 해결 메커니즘 | 실측 성과 | 링크 |
-| :--- | :--- | :--- | :--- | :--- |
-| **CloudShield** | SKT ALEPH 1기 캡스톤 4인 팀장 (기여도 50%)<br>L4/L7 차단 코어, 오케스트레이터 및 CI 하네스 구현 | 176ms SSH 공격 세션 비동기 수집 지연 한계 인정<br>DynamoDB 3-버킷 슬라이딩 로그 및 L4/L7 계층 분리 | 실제 AWS L4 격리 5.48초 / L7 WAF 전파 18.20초(첫 공격 21.29초)<br>15스레드 P50 121.03ms, 8/8 시나리오 판별, 1,907 테스트 및 137 PR 무충돌 | [저장소](https://github.com/mmmphyun/aleph-project) · [블로그](https://mmmphyun.github.io/security-agent-toolkit/blog/?category=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%2Fcloudshield+%EC%84%9C%EB%B2%84%EB%A6%AC%EC%8A%A4+%EB%B3%B4%EC%95%88+%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98) |
-| **RPG Sync System** | 1인 단독 설계<br>백엔드 API 및 인프라 운영 | 미국-한국 간 200ms 물리 지연과 1GB RAM 호스트<br>커널 TCP Keepalive, 소켓 자가 치유, Redis 분산 락 | 로컬 도커 재현: 응답 405.66ms → 243.41ms (캐시 16.18ms), 6/6건 479ms 이내 복구<br>20건 동시 승인 시 1건 승인 및 19건 중복 차단 (재기동 20건 23.58ms 복구) | [저장소](https://github.com/mmmphyun/rpg_sync_project) · [블로그](https://github.com/mmmphyun.github.io/security-agent-toolkit/blog/?category=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%2F%EC%8B%A4%EC%8B%9C%EA%B0%84+rpg+%EB%8F%99%EA%B8%B0%ED%99%94+%EC%97%94%EC%A7%84) |
-| **PrfVault** | ALEPH 1기 승인 과제 · 1인 연구<br>암호화 코어 및 네이티브 호스트 개발 | 윈도우 11 WebAuthn PRF 플랫폼 차단 한계 실증<br>Windows CNG API(`ncrypt.dll`) FFI 및 Rust Wasm `zeroize` 소거 | 테스트 17/17건 통과 및 Wasm 선형 메모리 평문 잔류 0 Byte<br>국내 50대 웹 스캔(금융권 가상 키패드 6.7% 차단, 16자 제한 사이트 엔트로피 20.0% 손실 · 전체 평균 0.8%) | [저장소](https://github.com/mmmphyun/PrfVault) · [블로그](https://mmmphyun.github.io/security-agent-toolkit/blog/?category=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%2Fprfvault+%EC%A0%9C%EB%A1%9C+%EC%84%9C%EB%B2%84+%ED%8C%A8%EC%8A%A4%EC%9B%8C%EB%93%9C%EB%A6%AC%EC%8A%A4+%EA%B8%88%EA%B3%A0) |
-| **ru-beacon** | 1인 단독 설계<br>API, 워커, 클러스터 구축 및 k6 실측 | OCI 무료 2노드 K3s 환경에서 스파이크 시 DB 풀 고갈 방어<br>Redis Lua 1차 선차단 및 Redis Streams 비동기 워커 격리 | OCI 공용망 1,000 RPS 버스트 38,716건 중 38,702건(99.96%) 선차단<br>정원 10건 정합성 및 DB 연결 7개 유지 | [저장소](https://github.com/mmmphyun/ru-beacon) · [블로그](https://mmmphyun.github.io/security-agent-toolkit/blog/?category=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%2F%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8+%EB%B6%84%EC%82%B0+%EC%97%B0%EB%8F%99+%ED%94%8C%EB%9E%AB%ED%8F%BC) |
+| 프로젝트 | 문제와 해결 | 검증 결과 |
+| :--- | :--- | :--- |
+| **RPG Sync System**<br>1인 개발, 실운영<br>[저장소](https://github.com/mmmphyun/rpg_sync_project) / [블로그](https://mmmphyun.github.io/security-agent-toolkit/blog/?category=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%2F%EC%8B%A4%EC%8B%9C%EA%B0%84+rpg+%EB%8F%99%EA%B8%B0%ED%99%94+%EC%97%94%EC%A7%84) | 미국-한국 200ms 지연, 1GB RAM<br>TCP Keepalive, 소켓 재연결, Redis 캐시와 락 | 응답 **405.66 -> 243.41ms** (캐시 **16.18ms**)<br>단절 6/6건 479ms 복구, 동시 20건 1건 승인 |
+| **CloudShield**<br>4인 팀장, 차단 코어<br>[저장소](https://github.com/mmmphyun/aleph-project) / [블로그](https://mmmphyun.github.io/security-agent-toolkit/blog/?category=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%2Fcloudshield+%EC%84%9C%EB%B2%84%EB%A6%AC%EC%8A%A4+%EB%B3%B4%EC%95%88+%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98) | 176ms SSH 공격 수집 지연 한계<br>DynamoDB 3-버킷 윈도우, L4/L7 분리 | AWS L4 격리 **5.48초**, L7 WAF **18.20초**<br>15스레드 P50 **121.03ms**, 테스트 1,907건 |
+| **ru-beacon**<br>1인 개발, K3s<br>[저장소](https://github.com/mmmphyun/ru-beacon) / [블로그](https://mmmphyun.github.io/security-agent-toolkit/blog/?category=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%2F%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8+%EB%B6%84%EC%82%B0+%EC%97%B0%EB%8F%99+%ED%94%8C%EB%9E%AB%ED%8F%BC) | OCI 무료 2노드 K3s, DB 풀 고갈<br>Redis Lua 1차 차단, Streams 비동기 분리 | k6 1,000 RPS **38,702/38,716건(99.96%)** 차단<br>정원 10건 유지, DB 연결 7개 유지 |
+| **PrfVault**<br>1인 연구, 로컬 볼트<br>[저장소](https://github.com/mmmphyun/PrfVault) / [블로그](https://mmmphyun.github.io/security-agent-toolkit/blog/?category=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%2Fprfvault+%EC%A0%9C%EB%A1%9C+%EC%84%9C%EB%B2%84+%ED%8C%A8%EC%8A%A4%EC%9B%8C%EB%93%9C%EB%A6%AC%EC%8A%A4+%EA%B8%88%EA%B3%A0) | Windows 11 WebAuthn PRF 차단<br>Windows CNG TPM 키 유도, Wasm zeroize | 테스트 **17/17건** 통과, 50대 웹 49곳 스캔<br>금융 등 30곳 가상 키패드 **6.7%** 차단 확인 |
+
+## 단기 백엔드 프로젝트
+
+동시성, 쿼리 튜닝, 다기관 격리를 단기간에 구현해 검증한 프로젝트입니다.
+
+| 프로젝트 | 문제와 해결 | 검증 결과 |
+| :--- | :--- | :--- |
+| **commerce-oms-core**<br>1인, 4일 구현<br>[저장소](https://github.com/mmmphyun/commerce-oms-core) / [ADR](https://github.com/mmmphyun/commerce-oms-core/tree/main/docs/adr) | 다채널 주문, 유통기한 선출고 재고<br>멱등 2단계 결제, 복식 정산 원장 설계 | CI 테스트 **84건**, 벤치마크 **6건** 통과<br>동시 100건 비관적 **100/100** vs 낙관적 **53/100** |
+| **CareLedger SaaS**<br>1인, 단기 재설계<br>[저장소](https://github.com/mmmphyun/careledger-saas) / [블로그](https://mmmphyun.github.io/security-agent-toolkit/blog/?category=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%2Fcareledger+%EB%8B%A4%EA%B8%B0%EA%B4%80+%ED%96%89%EC%A0%95%C2%B7%EA%B0%90%EC%82%AC+%EB%B0%B1%EC%97%94%EB%93%9C) | 단일 지역아동센터 도메인 다기관 전환<br>PostgreSQL FORCE RLS, k3d 배포 검증 | 50만 건 감사 **13.903 -> 0.354ms**<br>k3d 교체 중 HTTP **510/510건** 200 OK |
+
+<details>
+<summary>프로젝트별 측정 조건과 한계 보기</summary>
+
+- **RPG Sync System**: 2026년 7월까지 약 40명 규모(최대 동시 접속 20명) 서버를 운영했습니다. 응답 단축과 소켓 복구 수치는 로컬 도커에서 RTT 200ms와 강제 종료를 재현해 잰 값입니다.
+- **CloudShield**: L4는 AWS 실계정에서 5.48초에 막혔지만 L7 WAF는 `UpdateIPSet` 전파 지연 탓에 18.20초(첫 공격 기준 21.29초)가 걸려 10초 목표를 채우지 못했습니다.
+- **ru-beacon**: 2026-11-26 OCI 공용망 k6 결과(`dropped_iterations: 533`, 타임아웃 4건)입니다. KEDA 자동 확장은 `pendingEntriesCount`와 스트림 지연 지표 차이 때문에 아직 실제 증설까지 확인하지 못했습니다. 이후 `2abec70` 커밋에서 DLQ 멱등키 복구와 `ADD_ROLE` 권한 검사를 보강했습니다.
+- **PrfVault**: Windows 기본 인증기가 PRF 확장을 거부해 실행 파일 수동 설치가 필요했습니다. 보안 철학을 포기하고 중앙 서버로 되돌리기보다 원인과 웹 50곳 스캔 결과(16자 제한 사이트 엔트로피 손실 `20.0%`)를 남기고 연구를 마쳤습니다.
+- **commerce-oms-core**: CI 단일 VM 루프백(약 0.1ms RTT, Warm Cache) 기준입니다. 5만 행 CSV 스트리밍의 `tracemalloc` 피크는 `17.71 MiB`였지만 VPC 지연이나 Cold Disk 환경은 따로 재지 못했습니다.
+- **CareLedger SaaS**: 200기관, 504,000건 더미 데이터와 로컬 `k3d` 환경에서 측정했습니다. 상용 클라우드 다중 노드 부하가 아니며 급식 정산 쿼리는 `2.763ms -> 1.136ms`로 줄었습니다.
+
+</details>
 
 ---
 
 ## 기술 스택
 
-- **Core**: Python (FastAPI, asyncio, Boto3, Pydantic v2, pytest), Linux, Git, GitHub Actions
-- **Infra & DB**: AWS (EC2, WAFv2, DynamoDB, Lambda), Terraform, Docker, K3s/KEDA, PostgreSQL, Redis, Java/Spring Boot
-- **Research**: WebAuthn Level 3 PRF, TPM 2.0 / Windows CNG, Rust (Wasm, zeroize)
+- **주력**: Python (FastAPI, asyncio, Boto3, Pydantic v2, pytest), SQL, Linux, Git, GitHub Actions
+- **인프라 및 DB**: AWS (EC2, WAFv2, DynamoDB, Lambda), Terraform, Docker, K3s/k3d, PostgreSQL, Redis
+- **확장 및 보안 연구**: Java 21 / Spring Boot 3.4, Kotlin, WebAuthn Level 3 PRF, TPM 2.0 / Windows CNG, Rust (Wasm, zeroize)
+
+---
+
+## 팀 협업과 자동 검증
+
+- **aleph-project / 4인 캡스톤**: Pydantic v2 계약 모델과 CI 작업 영역 검사를 도입해 전체 `138 PR` 중 PR `#112` 이후 `76 PR` 동안 충돌 없이 병합했습니다. 담당 분담률은 30%(팀 30:26:23:21)이며 Phase 5 기준 테스트 `1,907건`(최종 수집 `1,939건`)을 자동으로 돌렸습니다.
+- **security-agent-toolkit (기술 블로그)**: 실습 코드, 문서 양식 검사, 직접 검수를 묶어 지금까지 포스트 **51편**을 올렸습니다.
 
 ---
 
 ## 교육 및 수상
 
-- **SKT K-뉴딜 아카데미 ALEPH 1기 수료 (2026.08 - 2026.11)**: 최고 등급 수료, Class Top(최우수 수료), AI보안 전문가 SUPEX, AI Agent 개발 전문가(ZTNA·XDR), 전 과제 13건 통과
-
----
-
-## 협업 및 엔지니어링 거버넌스
-
-- **캡스톤 팀 협업 하네스 (aleph-project)**: 4인 팀 병렬 개발 시 Pydantic v2 불변 계약과 CI 작업 영역 검사기를 구축하여 **137건 PR 머지 무충돌 유지**, 모의 데이터 단절 결함 식별 후 Pytest 1,907개 자동화 검증 구축
-- **기술 문서 검수 파이프라인 (security-agent-toolkit)**: 실습 자산과 Frontmatter 스키마 검증, 결정론적 린터 및 엔지니어 최종 검수를 결합하여 **47편 기술 포스트 배포**
+- **SKT K-뉴딜 아카데미 ALEPH 1기 수료 (2026.08 - 2026.11)**: 최우수 수료 Class Top, AI보안 전문가 SUPEX, AI Agent 개발 전문가(ZTNA/XDR), 과제 13건 전원 통과
